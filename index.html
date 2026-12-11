@@ -2,14 +2,15 @@
 <html lang="en" class="dark">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Official online storefront of Underworld Fashion (under-world.org). Luxury streetwear and avant-garde apparel.">
   <meta name="theme-color" content="#070709">
-  <title>UNDERWORLD | Luxury Streetwear & Dark Fashion</title>
+  <title>UNDERWORLD | Official Fashion Storefront (under-world.org)</title>
   
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   
-  <!-- Google Fonts: Cinzel for Luxury Editorial Brand & Inter for Clean UI -->
+  <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -29,7 +30,6 @@
               card: '#111116',
               gold: '#D4AF37',
               crimson: '#E11D48',
-              muted: '#71717A'
             }
           }
         }
@@ -38,229 +38,120 @@
   </script>
 
   <style>
-    /* Custom Variables & Base Styles */
-    :root {
-      --primary: #D4AF37;
-    }
-
-    html, body {
-      margin: 0;
-      padding: 0;
-      width: 100%;
-      height: 100%;
+    body {
       background-color: #070709;
-      overflow: hidden;
-      -webkit-tap-highlight-color: transparent;
-      user-select: none;
+      color: #ffffff;
     }
-
-    /* Smooth Iframe Fade-in */
-    #main-app {
-      opacity: 0;
-      transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-
-    #main-app.loaded {
-      opacity: 1;
-    }
-
-    /* Loader Transition */
-    #loader {
-      transition: opacity 0.6s ease, visibility 0.6s ease;
-    }
-
-    #loader.hidden {
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-    }
-
-    /* Subtle Luxury Background Glow */
     .ambient-glow {
-      background: radial-gradient(circle at 50% 50%, rgba(212, 175, 55, 0.08) 0%, rgba(7, 7, 9, 0) 65%);
-    }
-
-    /* Custom Keyframes for Ring & Shimmer */
-    @keyframes spinSlow {
-      0% { transform: rotate(0deg); }
-      100% { transform: rotate(360deg); }
-    }
-
-    @keyframes spinReverse {
-      0% { transform: rotate(360deg); }
-      100% { transform: rotate(0deg); }
-    }
-
-    @keyframes pulseSubtle {
-      0%, 100% { opacity: 0.85; transform: scale(1); }
-      50% { opacity: 1; transform: scale(1.03); }
-    }
-
-    .ring-outer {
-      animation: spinSlow 4s linear infinite;
-    }
-
-    .ring-inner {
-      animation: spinReverse 2.5s linear infinite;
-    }
-
-    .brand-pulse {
-      animation: pulseSubtle 3s ease-in-out infinite;
+      background: radial-gradient(circle at 50% 35%, rgba(212, 175, 55, 0.12) 0%, rgba(7, 7, 9, 0) 65%);
     }
   </style>
 </head>
-<body class="bg-brand-dark text-white antialiased relative w-full h-full">
+<body class="min-h-screen flex flex-col justify-between bg-brand-dark ambient-glow antialiased selection:bg-brand-gold selection:text-black">
 
-  <!-- Fullscreen Loader Overlay for Underworld Fashion -->
-  <div id="loader" class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-brand-dark ambient-glow px-6">
-    
-    <!-- Top Subtle Tagline -->
-    <div class="mb-8 flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-1.5 backdrop-blur-md">
-      <span class="h-1.5 w-1.5 rounded-full bg-brand-gold animate-ping"></span>
-      <span class="text-[10px] font-medium tracking-[0.25em] text-zinc-300 uppercase">Official Storefront</span>
+  <!-- Top Navigation Header -->
+  <header class="w-full border-b border-white/10 bg-black/40 backdrop-blur-md">
+    <div class="max-w-5xl mx-auto px-6 py-4 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-8 h-8 rounded-lg bg-brand-card border border-brand-gold/40 flex items-center justify-center">
+          <svg class="w-4 h-4 text-brand-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
+          </svg>
+        </div>
+        <span class="font-display font-bold tracking-[0.2em] text-sm sm:text-base text-white">UNDERWORLD</span>
+      </div>
+      <span class="text-xs tracking-widest text-zinc-400 uppercase hidden sm:inline">under-world.org</span>
     </div>
+  </header>
 
-    <!-- Animated Brand Emblem & Rings -->
-    <div class="relative flex items-center justify-center w-28 h-28 mb-8">
-      <!-- Outer Gold Ring -->
-      <div class="ring-outer absolute inset-0 rounded-full border border-t-brand-gold border-r-brand-gold/30 border-b-transparent border-l-transparent"></div>
-      <!-- Inner Crimson/White Ring -->
-      <div class="ring-inner absolute inset-2.5 rounded-full border border-b-white/60 border-l-brand-crimson/50 border-t-transparent border-r-transparent"></div>
+  <!-- Main Brand Storefront Section -->
+  <main class="flex-grow flex items-center justify-center px-6 py-16">
+    <div class="max-w-xl w-full text-center space-y-8">
       
-      <!-- Center Emblem SVG -->
-      <div class="brand-pulse flex items-center justify-center w-16 h-16 rounded-2xl bg-brand-card border border-white/10 shadow-2xl">
-        <svg class="w-8 h-8 text-brand-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
-        </svg>
-      </div>
-    </div>
-
-    <!-- Brand Title & Subtitle -->
-    <div class="text-center space-y-2 max-w-md">
-      <h1 class="font-display text-2xl sm:text-4xl font-extrabold tracking-[0.22em] text-white uppercase">
-        UNDERWORLD
-      </h1>
-      <p class="text-xs sm:text-sm tracking-[0.35em] text-brand-gold/90 uppercase font-light">
-        Avant-Garde Fashion
-      </p>
-    </div>
-
-    <!-- Live Status Pill & Progress Bar -->
-    <div class="mt-10 flex flex-col items-center w-full max-w-xs space-y-3">
-      <!-- Progress Bar Track -->
-      <div class="w-full h-1 bg-white/10 rounded-full overflow-hidden">
-        <div class="h-full bg-gradient-to-r from-brand-gold via-amber-300 to-brand-gold w-2/3 rounded-full animate-pulse"></div>
+      <!-- Verified Domain Badge -->
+      <div class="inline-flex items-center gap-2 rounded-full border border-brand-gold/30 bg-brand-gold/10 px-4 py-1.5">
+        <span class="h-2 w-2 rounded-full bg-brand-gold animate-pulse"></span>
+        <span class="text-xs font-medium tracking-[0.2em] text-brand-gold uppercase">Official Store Portal</span>
       </div>
 
-      <!-- Dynamic Status Text Container -->
-      <div class="flex items-center justify-center gap-2 rounded-xl bg-white/[0.03] border border-white/[0.06] px-4 py-2 w-full">
-        <svg class="w-3.5 h-3.5 text-brand-gold animate-spin" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-          <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
-          <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
-        </svg>
-        <span id="status-text" class="text-xs font-medium tracking-wider text-zinc-300">
-          Initializing Collection...
-        </span>
+      <!-- Hero Heading -->
+      <div class="space-y-4">
+        <h1 class="font-display text-4xl sm:text-6xl font-extrabold tracking-[0.18em] text-white uppercase leading-tight">
+          UNDERWORLD
+        </h1>
+        <p class="text-sm sm:text-base tracking-[0.25em] text-zinc-300 uppercase font-light">
+          Avant-Garde &amp; Luxury Streetwear
+        </p>
+        <p class="text-sm text-zinc-400 max-w-md mx-auto leading-relaxed pt-2">
+          Welcome to the official digital storefront of <strong class="text-zinc-200">under-world.org</strong>. Explore our latest seasonal collections, limited drops, and bespoke apparel.
+        </p>
       </div>
-    </div>
 
-    <!-- Footer Copyright -->
-    <div class="absolute bottom-6 text-[10px] tracking-[0.2em] text-zinc-600 uppercase">
-      &copy; Underworld Fashion &bull; Encrypted Portal
-    </div>
-  </div>
+      <!-- Primary Call to Action (Safe Direct Navigation) -->
+      <div class="pt-4 flex flex-col items-center gap-4">
+        <a id="store-link"
+           href="https://script.google.com/macros/s/AKfycbwQRrBH7ZrQbipJH70OSQnhQ4HJ0-YSNc8ECkAvZpmDGw6-bxfMJR6ERryMMMD785qL/exec"
+           class="group relative inline-flex items-center justify-center gap-3 px-8 py-4 text-sm font-semibold tracking-[0.2em] text-black uppercase bg-brand-gold rounded-xl hover:bg-amber-400 transition-all duration-300 shadow-[0_0_30px_rgba(212,175,55,0.25)] hover:shadow-[0_0_40px_rgba(212,175,55,0.45)] w-full sm:w-auto">
+          <span>Enter Official Store</span>
+          <svg class="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+          </svg>
+        </a>
 
-  <!-- Main Web App Container (Google Apps Script Iframe) -->
-  <main class="relative w-full h-full bg-brand-dark">
-    <iframe 
-      id="main-app" 
-      title="Underworld Fashion Application"
-      class="w-full h-full border-0 block bg-brand-dark"
-      loading="eager">
-    </iframe>
+        <!-- Auto-redirect status indicator -->
+        <p id="redirect-status" class="text-xs text-zinc-400 tracking-wider">
+          Redirecting to collection in <span id="countdown" class="text-brand-gold font-semibold">3</span> seconds...
+        </p>
+      </div>
+
+      <!-- Brand Trust Pillars -->
+      <div class="grid grid-cols-3 gap-4 pt-8 border-t border-white/10 text-center">
+        <div>
+          <p class="text-xs font-semibold text-white tracking-wider uppercase">Authentic</p>
+          <p class="text-[11px] text-zinc-500 mt-1">100% Original Designs</p>
+        </div>
+        <div>
+          <p class="text-xs font-semibold text-white tracking-wider uppercase">Secure</p>
+          <p class="text-[11px] text-zinc-500 mt-1">Verified Checkout</p>
+        </div>
+        <div>
+          <p class="text-xs font-semibold text-white tracking-wider uppercase">Worldwide</p>
+          <p class="text-[11px] text-zinc-500 mt-1">Express Shipping</p>
+        </div>
+      </div>
+
+    </div>
   </main>
 
-  <!-- Core Application Controller Script -->
+  <!-- Clean Footer -->
+  <footer class="w-full border-t border-white/10 py-6 px-6 text-center">
+    <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500">
+      <p>&copy; 2026 Underworld Fashion (under-world.org). All rights reserved.</p>
+      <div class="flex items-center gap-6">
+        <a href="#privacy" onclick="alert('Underworld Fashion respects your privacy. All transactions are processed securely.'); return false;" class="hover:text-zinc-300 transition">Privacy Policy</a>
+        <a href="#terms" onclick="alert('Official Terms of Service for under-world.org'); return false;" class="hover:text-zinc-300 transition">Terms of Service</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Safe Redirect Script (No Hidden Iframe) -->
   <script>
-    const iframe = document.getElementById('main-app');
-    const loader = document.getElementById('loader');
-    const statusText = document.getElementById('status-text');
-    let fallbackTimer = null;
-    let explicitLoadInitiated = false;
-
-    // আইফ্রেমের সিকিউরিটি পলিসি ডাইনামিকালি সেট করা হলো (allow-top-navigation যুক্ত করা হয়েছে)
-    iframe.setAttribute('sandbox', 'allow-forms allow-modals allow-popups allow-popups-to-escape-sandbox allow-same-origin allow-scripts allow-downloads allow-top-navigation allow-top-navigation-by-user-activation');
-    iframe.setAttribute('allow', 'geolocation; microphone; camera; clipboard-write;');
-
-    // ১. টু-ওয়ে ক্রস-অরিজিন মেসেজিং ইঞ্জিন
-    window.addEventListener('message', function(event) {
-      if (!event.origin.startsWith('https://script.google.com')) return;
-      
-      try {
-        const data = typeof event.data === 'string' ? JSON.parse(event.data) : event.data;
-        if (data.action === 'sync_complete') {
-          statusText.innerText = "Data Synced Safely";
-          statusText.style.color = "#10b981";
-        }
-      } catch (e) {
-        console.log("Received raw iframe message:", event.data);
-      }
-    });
-
-    // ২. স্ট্রাকচারাল রেজিস্ট্রেশনস (আইফ্রেম লোড হ্যান্ডলার)
-    iframe.onload = function() {
-      if (!explicitLoadInitiated) return;
-
-      if (fallbackTimer) {
-        clearTimeout(fallbackTimer);
-      }
-      
-      statusText.innerText = "Syncing with Server...";
-      setTimeout(() => {
-        iframe.classList.add('loaded');
-        loader.classList.add('hidden');
-      }, 450);
-    };
-
-    // অফলাইন ও অনলাইন নেটওয়ার্ক মনিটরিং
-    window.addEventListener('offline', () => {
-      statusText.innerText = "Offline - Check Connection";
-      statusText.style.color = "#ff4757";
-      loader.classList.remove('hidden');
-    });
-
-    window.addEventListener('online', () => {
-      statusText.innerText = "Reconnecting...";
-      statusText.style.color = "var(--primary, #D4AF37)"; 
-      setTimeout(() => {
-        if (iframe.classList.contains('loaded')) {
-          loader.classList.add('hidden');
-        }
-      }, 1500);
-    });
-
-    // সেফটি ইঞ্জিন নেটওয়ার্ক ড্রপ ফলব্যাক
-    fallbackTimer = setTimeout(() => {
-      if (!iframe.classList.contains('loaded')) {
-        statusText.innerText = "Connection slow - loading cached view";
-        iframe.classList.add('loaded');
-        loader.classList.add('hidden');
-      }
-    }, 12000);
-
-    // আইওএস (iOS) ওয়েবকিট স্কেল মিটিগেশন
-    document.body.addEventListener('gesturestart', function (e) {
-      e.preventDefault();
-    });
-
-    // ৩. একটিভ রেজোলিউশন এক্সিকিউশন ফেজ (সরাসরি ফিক্সড URL লোড)
     (function() {
-      // আপনার গুগল ম্যাক্রো স্ক্রিপ্টের মূল URL
       const targetUrl = "https://script.google.com/macros/s/AKfycbwQRrBH7ZrQbipJH70OSQnhQ4HJ0-YSNc8ECkAvZpmDGw6-bxfMJR6ERryMMMD785qL/exec";
-      
-      // লোড প্রসেস ট্রিগার
-      explicitLoadInitiated = true;
-      iframe.src = targetUrl; 
+      const countdownEl = document.getElementById('countdown');
+      const statusEl = document.getElementById('redirect-status');
+      let seconds = 3;
+
+      const timer = setInterval(() => {
+        seconds--;
+        if (countdownEl) countdownEl.innerText = seconds;
+
+        if (seconds <= 0) {
+          clearInterval(timer);
+          if (statusEl) statusEl.innerText = "Opening Storefront...";
+          window.location.href = targetUrl;
+        }
+      }, 1000);
     })();
   </script>
 </body>
